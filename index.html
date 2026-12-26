@@ -1,0 +1,1208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Asra Farhath | Software Developer and Full Stack Developer Portfolio">
+<title>Asra Farhath | Software Developer</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Poppins:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --primary:#00d4ff;
+  --accent:#00ffcc;
+  --bg:#020509;
+  --card:#071629;
+  --text:#e8f4ff;
+  --sub:#9ab3cc;
+  --border:rgba(0,212,255,.2);
+  --glow:0 0 25px rgba(0,212,255,.3);
+}
+
+* {
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+html { scroll-behavior:smooth; }
+
+body {
+  background:var(--bg);
+  color:var(--text);
+  font-family:'Inter',sans-serif;
+  overflow-x:hidden;
+}
+
+a { text-decoration:none; color:inherit; }
+
+section {
+  padding:100px 8%;
+  position:relative;
+  z-index:1;
+}
+
+.container {
+  max-width:1200px;
+  margin:auto;
+}
+
+nav {
+  position:fixed;
+  top:0;
+  width:100%;
+  height:70px;
+  z-index:1000;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:0 7%;
+  background:rgba(2,5,9,.94);
+  backdrop-filter:blur(15px);
+  border-bottom:1px solid var(--border);
+}
+
+.logo {
+  font-family:'Poppins',sans-serif;
+  font-size:22px;
+  font-weight:800;
+  color:var(--primary);
+}
+
+.logo span { color:var(--accent); }
+
+.nav-links {
+  display:flex;
+  gap:25px;
+  list-style:none;
+}
+
+.nav-links a {
+  color:var(--sub);
+  font-size:12px;
+  text-transform:uppercase;
+  letter-spacing:1px;
+  transition:.3s;
+}
+
+.nav-links a:hover { color:var(--primary); }
+
+.menu-btn {
+  display:none;
+  color:var(--primary);
+  background:none;
+  border:0;
+  font-size:26px;
+  cursor:pointer;
+}
+
+#hero {
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  padding-top:120px;
+}
+
+.hero-grid {
+  display:grid;
+  grid-template-columns:1.2fr .8fr;
+  gap:60px;
+  align-items:center;
+  max-width:1200px;
+  margin:auto;
+}
+
+.badge {
+  display:inline-block;
+  padding:9px 18px;
+  border:1px solid var(--border);
+  border-radius:30px;
+  color:var(--accent);
+  font-size:12px;
+  margin-bottom:25px;
+}
+
+.hero h1 {
+  font-family:'Poppins',sans-serif;
+  font-size:clamp(40px,6vw,68px);
+  line-height:1.15;
+}
+
+.hero h1 span {
+  display:block;
+  color:var(--primary);
+  text-shadow:var(--glow);
+}
+
+.typing {
+  color:var(--accent);
+  font-family:'JetBrains Mono',monospace;
+  font-size:18px;
+  margin:22px 0;
+  min-height:28px;
+}
+
+.hero-description {
+  color:var(--sub);
+  font-size:16px;
+  line-height:1.9;
+  max-width:600px;
+  margin-bottom:30px;
+}
+
+.buttons {
+  display:flex;
+  flex-wrap:wrap;
+  gap:14px;
+}
+
+.btn {
+  padding:13px 23px;
+  border-radius:5px;
+  font-size:13px;
+  font-weight:600;
+  transition:.3s;
+  display:inline-block;
+}
+
+.btn-primary {
+  background:var(--primary);
+  color:#020509;
+}
+
+.btn-outline {
+  border:1px solid var(--primary);
+  color:var(--primary);
+}
+
+.btn:hover {
+  transform:translateY(-4px);
+  box-shadow:var(--glow);
+}
+
+.hero-image {
+  width:290px;
+  height:290px;
+  border-radius:50%;
+  border:2px solid var(--primary);
+  background:linear-gradient(135deg,#0047ff,#00d4ff);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  font-size:90px;
+  font-family:'Poppins';
+  font-weight:800;
+  color:white;
+  margin:auto;
+  box-shadow:0 0 60px rgba(0,212,255,.2);
+}
+
+.socials {
+  display:flex;
+  gap:20px;
+  margin-top:25px;
+  color:var(--primary);
+  font-size:14px;
+}
+
+.section-heading {
+  text-align:center;
+  margin-bottom:55px;
+}
+
+.section-label {
+  color:var(--accent);
+  font-family:'JetBrains Mono';
+  font-size:13px;
+  margin-bottom:12px;
+}
+
+.section-heading h2 {
+  font-family:'Poppins';
+  font-size:36px;
+}
+
+.section-heading h2 span { color:var(--primary); }
+
+.section-heading p {
+  color:var(--sub);
+  margin-top:15px;
+  line-height:1.8;
+}
+
+.about-grid {
+  display:grid;
+  grid-template-columns:.8fr 1.2fr;
+  gap:45px;
+  align-items:center;
+}
+
+.about-card,.skill-card,.project-card,.experience-card,.cert-card {
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:28px;
+  transition:.3s;
+}
+
+.about-card:hover,.skill-card:hover,.project-card:hover {
+  transform:translateY(-6px);
+  border-color:var(--primary);
+  box-shadow:var(--glow);
+}
+
+.about-avatar {
+  width:100px;
+  height:100px;
+  border-radius:50%;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background:linear-gradient(135deg,#0047ff,#00d4ff);
+  font-size:35px;
+  font-weight:800;
+  margin-bottom:20px;
+}
+
+.about-card h3 {
+  font-size:24px;
+  margin-bottom:8px;
+}
+
+.about-role { color:var(--primary); }
+
+.about-tags {
+  display:flex;
+  flex-wrap:wrap;
+  gap:9px;
+  margin-top:20px;
+}
+
+.tag,.tech {
+  border:1px solid var(--border);
+  padding:7px 12px;
+  border-radius:5px;
+  color:var(--accent);
+  font-size:11px;
+}
+
+.about-text p {
+  color:var(--sub);
+  line-height:1.9;
+  margin-bottom:18px;
+}
+
+.about-text strong { color:var(--primary); }
+
+.highlights {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:15px;
+  margin-top:25px;
+}
+
+.highlight {
+  color:var(--text);
+  font-size:13px;
+}
+
+.skills-grid {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:20px;
+}
+
+.skill-card h3 {
+  color:var(--primary);
+  font-size:18px;
+  margin-bottom:20px;
+}
+
+.skill-list {
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+}
+
+.skill-item {
+  padding:9px 13px;
+  background:rgba(0,212,255,.06);
+  border:1px solid var(--border);
+  border-radius:5px;
+  font-size:12px;
+  color:var(--text);
+}
+
+.skill-note {
+  color:var(--sub);
+  font-size:12px;
+  line-height:1.7;
+  margin-top:16px;
+}
+
+.projects-grid {
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:25px;
+}
+
+.project-number {
+  color:var(--primary);
+  font-family:'JetBrains Mono';
+  font-size:13px;
+  margin-bottom:15px;
+}
+
+.project-card h3 {
+  font-family:'Poppins';
+  font-size:20px;
+  margin-bottom:15px;
+}
+
+.project-card p {
+  color:var(--sub);
+  font-size:14px;
+  line-height:1.8;
+  margin-bottom:18px;
+}
+
+.project-card ul {
+  padding-left:20px;
+  color:var(--sub);
+  font-size:13px;
+  line-height:2;
+  margin-bottom:20px;
+}
+
+.tech-stack {
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  margin-bottom:20px;
+}
+
+.project-status {
+  color:var(--accent);
+  font-size:11px;
+  margin-bottom:15px;
+  font-family:'JetBrains Mono';
+}
+
+.project-link {
+  display:inline-block;
+  color:var(--primary);
+  font-size:13px;
+  border:1px solid var(--border);
+  padding:10px 15px;
+  border-radius:5px;
+}
+
+.project-link:hover {
+  background:rgba(0,212,255,.1);
+}
+
+.experience-wrap {
+  max-width:850px;
+  margin:auto;
+}
+
+.experience-card { margin-bottom:20px; }
+
+.experience-date {
+  color:var(--accent);
+  font-family:'JetBrains Mono';
+  font-size:12px;
+  margin-bottom:12px;
+}
+
+.experience-card h3 {
+  font-size:20px;
+  margin-bottom:10px;
+}
+
+.experience-card p,.experience-card li {
+  color:var(--sub);
+  font-size:14px;
+  line-height:1.9;
+}
+
+.experience-card ul {
+  padding-left:20px;
+  margin-top:12px;
+}
+
+.education-card {
+  max-width:850px;
+  margin:0 auto 20px;
+  padding:28px;
+  background:var(--card);
+  border-left:3px solid var(--primary);
+  border-radius:8px;
+}
+
+.education-card h3 { margin-bottom:10px; }
+
+.education-card p {
+  color:var(--sub);
+  line-height:1.8;
+  font-size:14px;
+}
+
+.education-date {
+  color:var(--accent);
+  font-size:12px;
+  margin-bottom:10px;
+  font-family:'JetBrains Mono';
+}
+
+.cert-grid {
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:20px;
+}
+
+.cert-card h3 {
+  color:var(--primary);
+  margin-bottom:12px;
+}
+
+.cert-card p {
+  color:var(--sub);
+  font-size:14px;
+  line-height:1.8;
+}
+
+.goals {
+  max-width:900px;
+  margin:auto;
+  text-align:center;
+}
+
+.goals p {
+  color:var(--sub);
+  line-height:1.9;
+  margin-bottom:25px;
+}
+
+.goal-grid {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:15px;
+}
+
+.goal-item {
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:8px;
+  padding:20px;
+  font-size:13px;
+}
+
+.contact-grid {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:50px;
+}
+
+.contact-info p {
+  color:var(--sub);
+  line-height:1.9;
+  margin-bottom:20px;
+}
+
+.contact-info a { color:var(--primary); }
+
+.contact-form input,.contact-form textarea {
+  width:100%;
+  padding:14px;
+  margin-bottom:15px;
+  background:var(--card);
+  border:1px solid var(--border);
+  color:white;
+  border-radius:5px;
+  font-family:inherit;
+}
+
+.contact-form textarea {
+  min-height:130px;
+  resize:vertical;
+}
+
+.contact-form button {
+  width:100%;
+  cursor:pointer;
+  border:0;
+  font-family:inherit;
+}
+
+footer {
+  border-top:1px solid var(--border);
+  padding:35px 8%;
+  text-align:center;
+  color:var(--sub);
+  font-size:13px;
+}
+
+footer .footer-name {
+  color:var(--primary);
+  font-size:20px;
+  font-weight:700;
+  margin-bottom:15px;
+}
+
+footer a {
+  color:var(--primary);
+  margin:8px;
+}
+
+@media(max-width:900px) {
+  .nav-links {
+    display:none;
+    position:absolute;
+    top:70px;
+    left:0;
+    width:100%;
+    padding:25px;
+    background:#020b17;
+    flex-direction:column;
+    gap:20px;
+  }
+
+  .nav-links.open { display:flex; }
+  .menu-btn { display:block; }
+
+  .hero-grid,.about-grid,.contact-grid {
+    grid-template-columns:1fr;
+  }
+
+  .hero-image { margin-top:45px; }
+
+  .skills-grid { grid-template-columns:repeat(2,1fr); }
+}
+
+@media(max-width:600px) {
+  section { padding:80px 6%; }
+
+  .projects-grid,.skills-grid,.cert-grid,.goal-grid {
+    grid-template-columns:1fr;
+  }
+
+  .hero h1 { font-size:42px; }
+
+  .hero-image {
+    width:220px;
+    height:220px;
+    font-size:65px;
+  }
+
+  .section-heading h2 { font-size:29px; }
+
+  .highlights { grid-template-columns:1fr; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+<nav>
+  <a href="#hero" class="logo">AF<span>.</span></a>
+
+  <button class="menu-btn" id="menuBtn" aria-label="Toggle navigation">☰</button>
+
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#hero">Home</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#certifications">Certifications</a></li>\n    <li><a href="#achievements">Achievements</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HOME -->
+<section id="hero" class="hero">
+  <div class="hero-grid">
+
+    <div>
+      <div class="badge">⚡ Open to Internships & Opportunities</div>
+
+      <h1>
+        Hello, I'm
+        <span>Asra Farhath</span>
+      </h1>
+
+      <div class="typing" id="typing"></div>
+
+      <p class="hero-description">
+        Final-year B.Tech Computer Science student with a CGPA of 8.8/10,
+        interested in Software Development and Full Stack Development.
+        Skilled in JavaScript, React.js, Node.js, Python, Java and SQL.
+        I have solved 300+ coding problems and gained practical exposure
+        through web development and Java programming internships.
+      </p>
+
+      <div class="buttons">
+        <a href="#projects" class="btn btn-primary">Explore Projects</a>
+        <a href="#contact" class="btn btn-outline">Contact Me</a>
+        <a href="Asra_Farhath_FullStack_Resume.pdf" class="btn btn-outline" download>Download Resume</a>
+      </div>
+
+      <div class="socials">
+        <a href="https://github.com/Asra549541" target="_blank" rel="noopener">GitHub ↗</a>
+        <a href="https://www.linkedin.com/in/asra-farhath-b9068136a/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+      </div>
+    </div>
+
+    <div>
+      <div class="hero-image">AF</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container">
+
+    <div class="section-heading">
+      <div class="section-label">// 01. ABOUT ME</div>
+      <h2>Who <span>I Am</span></h2>
+    </div>
+
+    <div class="about-grid">
+
+      <div class="about-card">
+        <div class="about-avatar">AF</div>
+        <h3>Asra Farhath</h3>
+        <div class="about-role">Aspiring Software Developer</div>
+
+        <div class="about-tags">
+          <span class="tag">B.Tech CSE</span>
+          <span class="tag">2027 Graduate</span>
+          <span class="tag">Java</span>
+          <span class="tag">React.js</span>
+          <span class="tag">Python</span>
+        </div>
+      </div>
+
+      <div class="about-text">
+        <p>
+          Hi, I'm <strong>Asra Farhath</strong>, a Computer Science
+          and Engineering student at Malla Reddy Engineering College
+          for Women, graduating in 2027.
+        </p>
+
+        <p>
+          I am interested in software development and full-stack
+          web development. I have a foundation in Java, Python,
+          JavaScript, React, SQL and web technologies.
+        </p>
+
+        <p>
+          I enjoy developing applications that solve practical problems.
+          My academic projects have also helped me explore image processing,
+          computer vision and AI-based applications.
+        </p>
+
+        <p>
+          My current goal is to strengthen my programming,
+          backend development, database and software engineering skills
+          while building projects that demonstrate my abilities.
+        </p>
+
+        <div class="highlights">
+          <div class="highlight">💻 Software Development</div>
+          <div class="highlight">🧩 Problem Solving</div>
+          <div class="highlight">🌐 Web Development</div>
+          <div class="highlight">🗄️ Database Management</div>
+          <div class="highlight">🤖 Applied AI</div>
+          <div class="highlight">📚 Continuous Learning</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="container">
+
+    <div class="section-heading">
+      <div class="section-label">// 02. TECHNICAL SKILLS</div>
+      <h2>My <span>Skills</span></h2>
+      <p>Technical skills and tools listed in my resume.</p>
+    </div>
+
+    <div class="skills-grid">
+
+      <div class="skill-card">
+        <h3>Programming Languages</h3>
+        <div class="skill-list">
+          <span class="skill-item">Java</span>
+          <span class="skill-item">Python</span>
+          <span class="skill-item">JavaScript</span>
+          <span class="skill-item">C</span>
+          <span class="skill-item">SQL</span>
+        </div>
+      </div>
+
+      <div class="skill-card">
+        <h3>Frontend Development</h3>
+        <div class="skill-list">
+          <span class="skill-item">React.js</span>
+          <span class="skill-item">HTML5</span>
+          <span class="skill-item">CSS3</span>
+          <span class="skill-item">Responsive Web Design</span>
+        </div>
+      </div>
+
+      <div class="skill-card">
+        <h3>Backend & Databases</h3>
+        <div class="skill-list">
+          <span class="skill-item">Node.js</span>
+          <span class="skill-item">REST APIs</span>
+          <span class="skill-item">MySQL</span>
+          <span class="skill-item">MongoDB</span>
+        </div>
+      </div>
+
+      <div class="skill-card">
+        <h3>Tools</h3>
+        <div class="skill-list">
+          <span class="skill-item">Git</span>
+          <span class="skill-item">GitHub</span>
+          <span class="skill-item">VS Code</span>
+          <span class="skill-item">Postman</span>
+        </div>
+      </div>
+
+      <div class="skill-card">
+        <h3>Core Computer Science</h3>
+        <div class="skill-list">
+          <span class="skill-item">Data Structures & Algorithms</span>
+          <span class="skill-item">OOP</span>
+          <span class="skill-item">DBMS</span>
+          <span class="skill-item">Problem Solving</span>
+        </div>
+      </div>
+
+      <div class="skill-card">
+        <h3>AI / ML</h3>
+        <div class="skill-list">
+          <span class="skill-item">TensorFlow</span>
+          <span class="skill-item">OpenCV</span>
+          <span class="skill-item">MediaPipe</span>
+          <span class="skill-item">NumPy</span>
+          <span class="skill-item">Streamlit</span>
+          <span class="skill-item">Generative AI</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="container">
+
+    <div class="section-heading">
+      <div class="section-label">// 03. MY WORK</div>
+      <h2>Academic <span>Projects</span></h2>
+      <p>Selected projects included in my resume.</p>
+    </div>
+
+    <div class="projects-grid">
+
+      <div class="project-card">
+        <div class="project-number">PROJECT 01</div>
+        <h3>AI-Powered Career Guidance System</h3>
+        <p>
+          A platform that recommends suitable career paths to users
+          based on their interests and skills.
+        </p>
+        <ul>
+          <li>Provides career path recommendations based on user information.</li>
+          <li>Combines a user-facing web interface with AI-based guidance.</li>
+        </ul>
+        <div class="tech-stack">
+          <span class="tech">Python</span>
+          <span class="tech">JavaScript</span>
+          <span class="tech">HTML</span>
+          <span class="tech">CSS</span>
+          <span class="tech">AI</span>
+        </div>
+        <div class="project-status">Academic Project</div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-number">PROJECT 02</div>
+        <h3>Missing Person Identification System</h3>
+        <p>
+          A face-matching application based on an open-source project.
+          It compares public photo submissions against registered cases
+          to identify possible matches.
+        </p>
+        <ul>
+          <li>Uses MediaPipe Face Mesh landmarks and a KNN classifier.</li>
+          <li>Includes user login and case registration.</li>
+          <li>Provides a separate public photo submission interface.</li>
+        </ul>
+        <div class="tech-stack">
+          <span class="tech">Python</span>
+          <span class="tech">Streamlit</span>
+          <span class="tech">MediaPipe</span>
+          <span class="tech">scikit-learn</span>
+          <span class="tech">SQLite</span>
+        </div>
+        <div class="project-status">Academic Project – Open-Source Based</div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-number">PROJECT 03</div>
+        <h3>E-Assessment System Using Image Processing</h3>
+        <p>
+          An automated MCQ answer-sheet evaluation system that processes
+          scanned answer sheets and calculates student marks.
+        </p>
+        <ul>
+          <li>Uses edge detection and perspective correction.</li>
+          <li>Detects answer bubbles using contour-based methods.</li>
+          <li>Includes faculty login, student score lookup and a marks chart.</li>
+        </ul>
+        <div class="tech-stack">
+          <span class="tech">Python</span>
+          <span class="tech">OpenCV</span>
+          <span class="tech">NumPy</span>
+          <span class="tech">Tkinter</span>
+          <span class="tech">Matplotlib</span>
+        </div>
+        <div class="project-status">Academic Project</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="container">
+
+    <div class="section-heading">
+      <div class="section-label">// 04. EXPERIENCE</div>
+      <h2>Internship <span>Experience</span></h2>
+    </div>
+
+    <div class="experience-wrap">
+
+      <div class="experience-card">
+        <div class="experience-date">6 MONTHS</div>
+        <h3>Java Programming Intern</h3>
+        <p>Skill Nexus | Virtual</p>
+        <ul>
+          <li>Gained practical exposure to Java concepts.</li>
+          <li>Developed understanding of software development fundamentals.</li>
+        </ul>
+      </div>
+
+      <div class="experience-card">
+        <div class="experience-date">AUGUST 2025 – SEPTEMBER 2025</div>
+        <h3>Web Development Intern</h3>
+        <p>Cerso | Virtual</p>
+        <ul>
+          <li>Developed responsive web pages using HTML, CSS and JavaScript.</li>
+          <li>Collaborated on bug fixing and performance optimization.</li>
+          <li>Participated in planning, development, testing and debugging across the software development lifecycle.</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="container">
+
+    <div class="section-heading">
+      <div class="section-label">// 05. EDUCATION</div>
+      <h2>Academic <span>Journey</span></h2>
+    </div>
+
+    <div class="education-card">
+      <div class="education-date">2023 – 2027 (EXPECTED)</div>
+      <h3>Bachelor of Technology – Computer Science & Engineering</h3>
+      <p>Malla Reddy Engineering College for Women, Secunderabad</p>
+      <p>CGPA: 8.8 / 10</p>
+      <p>Relevant subjects: Data Structures, Algorithms, DBMS and Software Engineering.</p>
+    </div>
+
+    <div class="education-card">
+      <div class="education-date">2021 – 2023</div>
+      <h3>Intermediate – MPC</h3>
+      <p>Mathematics, Physics and Chemistry</p>
+      
+    </div>
+
+  </div>
+</section>
+
+<!-- CERTIFICATIONS -->
+<section id="certifications">
+  <div class="container">
+
+    <div class="section-heading">
+      <div class="section-label">// 06. CERTIFICATIONS</div>
+      <h2>Certifications & <span>Learning</span></h2>
+    </div>
+
+    <div class="cert-grid">
+
+      <div class="cert-card">
+        <h3>Oracle DevOps Certification</h3>
+        <p>Certification in DevOps concepts and practices.</p>
+      </div>
+
+      <div class="cert-card">
+        <h3>AWS Cloud Practitioner Essentials</h3>
+        <p>Foundational learning in AWS cloud concepts.</p>
+      </div>
+
+      <div class="cert-card">
+        <h3>JavaScript Essentials 1 and 2</h3>
+        <p>JavaScript programming fundamentals.</p>
+      </div>
+
+      <div class="cert-card">
+        <h3>SQL Master Certification – Udemy</h3>
+        <p>SQL and database query concepts.</p>
+      </div>
+
+      <div class="cert-card">
+        <h3>Infosys Springboard – Pragati: Path to Future</h3>
+        <p>Cohort 5 | April – July 2025</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CAREER GOALS -->
+<section id="goals">
+  <div class="container">
+
+    <div class="section-heading">
+      <div class="section-label">// 07. CAREER FOCUS</div>
+      <h2>My Career <span>Goals</span></h2>
+    </div>
+
+    <div class="goals">
+      <p>
+        I am seeking internship and graduate opportunities in
+        Software Development and Full Stack Development where I can
+        apply my programming knowledge, collaborate with development
+        teams and contribute to real-world applications.
+      </p>
+
+      <div class="goal-grid">
+        <div class="goal-item">🚀 Build real-world software</div>
+        <div class="goal-item">💻 Improve Full Stack skills</div>
+        <div class="goal-item">☕ Strengthen Java development</div>
+        <div class="goal-item">🧠 Improve DSA and problem solving</div>
+        <div class="goal-item">🌐 Learn cloud technologies</div>
+        <div class="goal-item">🤝 Work with development teams</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ACHIEVEMENTS -->
+<section id="achievements">
+  <div class="container">
+
+    <div class="section-heading">
+      <div class="section-label">// 07. ACHIEVEMENTS</div>
+      <h2>Achievements & <span>Activities</span></h2>
+    </div>
+
+    <div class="cert-grid">
+      <div class="cert-card">
+        <h3>300+ Coding Problems Solved</h3>
+        <p>Practised problem solving across LeetCode, CodeChef and GeeksforGeeks.</p>
+      </div>
+
+      <div class="cert-card">
+        <h3>Adobe India Hackathon</h3>
+        <p>Participated in Round 1, which included an online MCQ assessment and coding, with Team Code Red.</p>
+      </div>
+
+      <div class="cert-card">
+        <h3>Academic Performance</h3>
+        <p>Maintained a CGPA of 8.8/10 in B.Tech Computer Science and Engineering.</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+
+    <div class="section-heading">
+      <div class="section-label">// 09. CONTACT</div>
+      <h2>Let's <span>Connect</span></h2>
+      <p>Interested in Software Developer and Full Stack Developer opportunities.</p>
+    </div>
+
+    <div class="contact-grid">
+
+      <div class="contact-info">
+        <p>
+          Have an opportunity or want to discuss a project?
+          Feel free to contact me.
+        </p>
+
+        <p>☎ Phone: <a href="tel:6301674183">6301674183</a></p>
+
+        <p>✉ Email:
+          <a href="mailto:asrafarhath249@gmail.com">
+            asrafarhath249@gmail.com
+          </a>
+        </p>
+
+        <p>💼 LinkedIn:
+          <a href="https://www.linkedin.com/in/asra-farhath-b9068136a/" target="_blank" rel="noopener">
+            LinkedIn Profile ↗
+          </a>
+        </p>
+
+        <p>🐙 GitHub:
+          <a href="https://github.com/Asra549541" target="_blank" rel="noopener">
+            github.com/Asra549541
+          </a>
+        </p>
+      </div>
+
+      <form class="contact-form" id="contactForm">
+        <input type="text" id="name" placeholder="Your Name" required>
+        <input type="email" id="email" placeholder="Your Email" required>
+        <input type="text" id="subject" placeholder="Subject" required>
+        <textarea id="message" placeholder="Your Message" required></textarea>
+        <button type="submit" class="btn btn-primary">Send Message</button>
+      </form>
+
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-name">Asra Farhath</div>
+  <p>Building my journey through software and technology.</p>
+
+  <br>
+
+  <a href="#hero">Home</a>
+  <a href="#about">About</a>
+  <a href="#skills">Skills</a>
+  <a href="#projects">Projects</a>
+  <a href="#contact">Contact</a>
+
+  <br><br>
+
+  <p>© <span id="year"></span> Asra Farhath. All rights reserved.</p>
+</footer>
+
+<script>
+/* Typing animation */
+const words = [
+  "Aspiring Software Developer",
+  "Full Stack Developer",
+  "Java Developer",
+  "Problem Solver",
+  "AI Enthusiast"
+];
+
+let wordIndex = 0;
+let charIndex = 0;
+let deleting = false;
+
+function typingEffect() {
+  const current = words[wordIndex];
+  const element = document.getElementById("typing");
+
+  if (!deleting) {
+    element.textContent = current.substring(0, charIndex + 1);
+    charIndex++;
+
+    if (charIndex === current.length) {
+      deleting = true;
+      setTimeout(typingEffect, 1500);
+      return;
+    }
+  } else {
+    element.textContent = current.substring(0, charIndex - 1);
+    charIndex--;
+
+    if (charIndex === 0) {
+      deleting = false;
+      wordIndex = (wordIndex + 1) % words.length;
+    }
+  }
+
+  setTimeout(typingEffect, deleting ? 50 : 90);
+}
+
+typingEffect();
+
+/* Mobile navigation */
+const menuBtn = document.getElementById("menuBtn");
+const navLinks = document.getElementById("navLinks");
+
+menuBtn.addEventListener("click", () => {
+  navLinks.classList.toggle("open");
+  menuBtn.textContent = navLinks.classList.contains("open") ? "✕" : "☰";
+});
+
+document.querySelectorAll(".nav-links a").forEach(link => {
+  link.addEventListener("click", () => {
+    navLinks.classList.remove("open");
+    menuBtn.textContent = "☰";
+  });
+});
+
+/* Contact form */
+document.getElementById("contactForm").addEventListener("submit", function(event) {
+  event.preventDefault();
+
+  const name = document.getElementById("name").value.trim();
+  const email = document.getElementById("email").value.trim();
+  const subject = document.getElementById("subject").value.trim();
+  const message = document.getElementById("message").value.trim();
+
+  const body =
+    "Name: " + name +
+    "\nEmail: " + email +
+    "\n\nMessage:\n" + message;
+
+  const mailto =
+    "mailto:asrafarhath249@gmail.com" +
+    "?subject=" + encodeURIComponent(subject) +
+    "&body=" + encodeURIComponent(body);
+
+  window.location.href = mailto;
+});
+
+/* Current year */
+document.getElementById("year").textContent = new Date().getFullYear();
+</script>
+
+</body>
+</html>
